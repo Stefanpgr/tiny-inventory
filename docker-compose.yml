@@ -1,0 +1,26 @@
+name: tiny-inventory
+
+services:
+  server:
+    build: ./server
+    image: tiny-inventory-server:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DB_PATH=/app/data/inventory.db
+    volumes:
+      - server-data:/app/data
+
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: http://localhost:8000/api
+    image: tiny-inventory-web:latest
+    ports:
+      - "3000:3000"
+
+volumes:
+  server-data:
